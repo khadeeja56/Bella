@@ -1,0 +1,9 @@
+<h1>Mini Blog</h1>
+<hr>
+
+{% for post in posts %}
+  <h2><a href="/post/{{ post.slug }}/">{{ post.title }}</a></h2>
+  <small>By {{ post.author }} — {{ post.created_at|date:"Y-m-d" }}</small>
+  <p>{{ post.content|truncatechars:150 }}</p>
+  <hr>
+{% endfor %}
